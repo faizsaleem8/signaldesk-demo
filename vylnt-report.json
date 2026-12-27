@@ -1,52 +1,7 @@
 {
-  "score": 55,
-  "scanId": "e3ca6b8b-8d0f-4c2f-9bbf-6c8fe81f4896",
+  "score": 75,
+  "scanId": "68191d7c-46fd-4bc8-b8b3-fb42f822d8ea",
   "findings": [
-    {
-      "id": "CK-001:https://127.0.0.1:8443/:demo_session",
-      "url": "https://127.0.0.1:8443/",
-      "title": "Potential session cookie lacks Secure",
-      "ruleId": "CK-001",
-      "evidence": {
-        "cookieName": "demo_session",
-        "sensitiveNameHeuristic": true
-      },
-      "severity": "high",
-      "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
-      "description": "A cookie with a session or authentication-like name lacks Secure. Its purpose is inferred from its name.",
-      "recommendation": "Use HTTPS and set Secure on authentication cookies. Confirm whether this cookie carries sensitive state."
-    },
-    {
-      "id": "CK-001:https://127.0.0.1:8443/:malformed_token",
-      "url": "https://127.0.0.1:8443/",
-      "title": "Potential session cookie lacks Secure",
-      "ruleId": "CK-001",
-      "evidence": {
-        "cookieName": "malformed_token",
-        "sensitiveNameHeuristic": true
-      },
-      "severity": "high",
-      "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
-      "description": "A cookie with a session or authentication-like name lacks Secure. Its purpose is inferred from its name.",
-      "recommendation": "Use HTTPS and set Secure on authentication cookies. Confirm whether this cookie carries sensitive state."
-    },
-    {
-      "id": "NET-001:http://127.0.0.1:1/legacy-widget.js:script",
-      "url": "http://127.0.0.1:1/legacy-widget.js",
-      "title": "HTTP resource referenced by an HTTPS page",
-      "ruleId": "NET-001",
-      "evidence": {
-        "resourceType": "script",
-        "observedOutcome": "failed"
-      },
-      "severity": "high",
-      "confidence": "high",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
-      "description": "An insecure resource URL was observed. A DOM reference alone does not establish whether the browser loaded, upgraded, or blocked it.",
-      "recommendation": "Replace the resource URL with HTTPS or remove the dependency."
-    },
     {
       "id": "CK-002:https://127.0.0.1:8443/:auth_demo",
       "url": "https://127.0.0.1:8443/",
@@ -58,7 +13,7 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
       "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
     },
@@ -73,7 +28,7 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
       "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
     },
@@ -88,7 +43,7 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
       "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
     },
@@ -103,7 +58,7 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "SameSite=None permits cross-site cookie use. This can be intentional; check CSRF defenses.",
       "recommendation": "Prefer SameSite=Lax or Strict when compatible. For cross-site authentication, retain Secure and explicit CSRF protection."
     },
@@ -117,7 +72,7 @@
       },
       "severity": "medium",
       "confidence": "high",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "The observed HTTPS response does not advertise a positive HSTS lifetime. This does not prove the site is absent from browser preload lists.",
       "recommendation": "Serve a valid Strict-Transport-Security header with a positive max-age after verifying HTTPS coverage."
     },
@@ -131,7 +86,7 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "No recognized restrictive frame-ancestors or X-Frame-Options policy was observed. Whether framing is harmful depends on the page.",
       "recommendation": "Set Content-Security-Policy: frame-ancestors 'none' or an explicit trusted allowlist; use SAMEORIGIN where appropriate."
     },
@@ -145,13 +100,13 @@
       },
       "severity": "medium",
       "confidence": "medium",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "The response lacks a recognized restrictive script policy. This heuristic does not prove exploitable XSS and does not evaluate every CSP directive or meta policy.",
       "recommendation": "Deploy a tested CSP using nonces or hashes and narrowly scoped script sources; review inline and eval requirements."
     },
     {
-      "id": "JS-002:http://127.0.0.1:1/legacy-widget.js:",
-      "url": "http://127.0.0.1:1/legacy-widget.js",
+      "id": "JS-002:https://127.0.0.1:1/legacy-widget.js:",
+      "url": "https://127.0.0.1:1/legacy-widget.js",
       "title": "Third-party script has no integrity attribute",
       "ruleId": "JS-002",
       "evidence": {
@@ -159,7 +114,7 @@
       },
       "severity": "info",
       "confidence": "high",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "An external script has no SRI attribute. This is an inventory observation; other controls may be sufficient.",
       "recommendation": "For static third-party scripts, consider a pinned version and Subresource Integrity. Review CSP and vendor trust."
     },
@@ -173,7 +128,7 @@
       },
       "severity": "info",
       "confidence": "high",
-      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "detectedAt": "2026-12-27T15:24:32.606Z",
       "description": "An external script has no SRI attribute. This is an inventory observation; other controls may be sufficient.",
       "recommendation": "For static third-party scripts, consider a pinned version and Subresource Integrity. Review CSP and vendor trust."
     }
@@ -183,7 +138,7 @@
     "cookies": [
       {
         "name": "demo_session",
-        "secure": false,
+        "secure": true,
         "session": true,
         "httpOnly": false,
         "sameSite": "unspecified"
@@ -197,21 +152,21 @@
       },
       {
         "name": "malformed_token",
-        "secure": false,
+        "secure": true,
         "session": true,
         "httpOnly": false,
         "sameSite": "unspecified"
       },
       {
         "name": "user_role",
-        "secure": false,
+        "secure": true,
         "session": true,
         "httpOnly": false,
         "sameSite": "unspecified"
       },
       {
         "name": "remember_admin",
-        "secure": false,
+        "secure": true,
         "session": true,
         "httpOnly": false,
         "sameSite": "unspecified"
@@ -234,7 +189,7 @@
         "scriptType": "classic"
       },
       {
-        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "url": "https://127.0.0.1:1/legacy-widget.js",
         "async": false,
         "defer": true,
         "integrity": false,
@@ -260,7 +215,7 @@
         "outcome": "completed"
       },
       {
-        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "url": "https://127.0.0.1:1/legacy-widget.js",
         "type": "script",
         "outcome": "failed"
       },
@@ -280,7 +235,7 @@
         "outcome": "referenced"
       },
       {
-        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "url": "https://127.0.0.1:1/legacy-widget.js",
         "type": "script",
         "outcome": "referenced"
       },
@@ -290,7 +245,7 @@
         "outcome": "referenced"
       }
     ],
-    "scannedAt": "2026-12-27T15:12:28.530Z",
+    "scannedAt": "2026-12-27T15:24:32.606Z",
     "domCollected": true,
     "cspEvidenceComplete": false
   },
