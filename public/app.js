@@ -1,4 +1,10 @@
 const tasks = document.querySelector('#tasks');
+const insecureMode = document.body?.dataset.demoMode === 'insecure';
+if (insecureMode) {
+  const sink = document.querySelector('#dom-sink');
+  const queryPreview = new URLSearchParams(location.search).get('preview');
+  if (sink && queryPreview) sink.innerHTML = queryPreview;
+}
 if (tasks) {
   const status = document.querySelector('#task-status');
   function render(rows) {
@@ -9,7 +15,9 @@ if (tasks) {
       const label = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'checkbox'; input.checked = Boolean(row.done);
-      const title = document.createElement('span'); title.textContent = row.title;
+      const title = document.createElement('span');
+      if (insecureMode) title.innerHTML = row.title;
+      else title.textContent = row.title;
       input.addEventListener('change', async () => {
         input.disabled = true;
         try { await update({ id: row.id, done: input.checked }); status.textContent = 'Checklist saved.'; }
