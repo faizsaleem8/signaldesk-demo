@@ -67,7 +67,15 @@ const server = https.createServer({ key: readFileSync('.build/key.pem'), cert: r
         '__Secure-prefs=1; Path=/',
         'cross_site_invalid=1; Path=/; SameSite=None',
         'bad_expiry=1; Path=/; Expires=Not-A-Valid-Date; SameSite=InvalidValue'
-      ] : ['demo_session=fictional; Path=/; Secure; HttpOnly; SameSite=Lax', 'auth_demo=fictional; Path=/; Secure; HttpOnly; SameSite=Lax']);
+      ] : [
+        'demo_session=fictional; Path=/; Secure; HttpOnly; SameSite=Lax',
+        'auth_demo=fictional; Path=/; Secure; HttpOnly; SameSite=Lax',
+        'malformed_token=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax',
+        'user_role=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax',
+        'remember_admin=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax',
+        'cross_site_invalid=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax',
+        'bad_expiry=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax'
+      ]);
       send(200, page(path), 'text/html; charset=utf-8'); return;
     }
     if (req.method === 'GET' && ['/styles.css', '/app.js'].includes(path)) { send(200, readFileSync(`public${path}`), path.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/javascript; charset=utf-8'); return; }
