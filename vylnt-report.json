@@ -1,0 +1,298 @@
+{
+  "score": 55,
+  "scanId": "e3ca6b8b-8d0f-4c2f-9bbf-6c8fe81f4896",
+  "findings": [
+    {
+      "id": "CK-001:https://127.0.0.1:8443/:demo_session",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Potential session cookie lacks Secure",
+      "ruleId": "CK-001",
+      "evidence": {
+        "cookieName": "demo_session",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "high",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "A cookie with a session or authentication-like name lacks Secure. Its purpose is inferred from its name.",
+      "recommendation": "Use HTTPS and set Secure on authentication cookies. Confirm whether this cookie carries sensitive state."
+    },
+    {
+      "id": "CK-001:https://127.0.0.1:8443/:malformed_token",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Potential session cookie lacks Secure",
+      "ruleId": "CK-001",
+      "evidence": {
+        "cookieName": "malformed_token",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "high",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "A cookie with a session or authentication-like name lacks Secure. Its purpose is inferred from its name.",
+      "recommendation": "Use HTTPS and set Secure on authentication cookies. Confirm whether this cookie carries sensitive state."
+    },
+    {
+      "id": "NET-001:http://127.0.0.1:1/legacy-widget.js:script",
+      "url": "http://127.0.0.1:1/legacy-widget.js",
+      "title": "HTTP resource referenced by an HTTPS page",
+      "ruleId": "NET-001",
+      "evidence": {
+        "resourceType": "script",
+        "observedOutcome": "failed"
+      },
+      "severity": "high",
+      "confidence": "high",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "An insecure resource URL was observed. A DOM reference alone does not establish whether the browser loaded, upgraded, or blocked it.",
+      "recommendation": "Replace the resource URL with HTTPS or remove the dependency."
+    },
+    {
+      "id": "CK-002:https://127.0.0.1:8443/:auth_demo",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Potential session cookie lacks HttpOnly",
+      "ruleId": "CK-002",
+      "evidence": {
+        "cookieName": "auth_demo",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
+      "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
+    },
+    {
+      "id": "CK-002:https://127.0.0.1:8443/:demo_session",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Potential session cookie lacks HttpOnly",
+      "ruleId": "CK-002",
+      "evidence": {
+        "cookieName": "demo_session",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
+      "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
+    },
+    {
+      "id": "CK-002:https://127.0.0.1:8443/:malformed_token",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Potential session cookie lacks HttpOnly",
+      "ruleId": "CK-002",
+      "evidence": {
+        "cookieName": "malformed_token",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "A potentially sensitive cookie is accessible to page JavaScript; its name is only a heuristic.",
+      "recommendation": "Set HttpOnly on server-managed session cookies that do not need JavaScript access."
+    },
+    {
+      "id": "CK-003:https://127.0.0.1:8443/:auth_demo",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Cross-site session cookie needs review",
+      "ruleId": "CK-003",
+      "evidence": {
+        "cookieName": "auth_demo",
+        "sensitiveNameHeuristic": true
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "SameSite=None permits cross-site cookie use. This can be intentional; check CSRF defenses.",
+      "recommendation": "Prefer SameSite=Lax or Strict when compatible. For cross-site authentication, retain Secure and explicit CSRF protection."
+    },
+    {
+      "id": "HDR-001:https://127.0.0.1:8443/:",
+      "url": "https://127.0.0.1:8443/",
+      "title": "HSTS is missing or disabled",
+      "ruleId": "HDR-001",
+      "evidence": {
+        "policyPresent": false
+      },
+      "severity": "medium",
+      "confidence": "high",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "The observed HTTPS response does not advertise a positive HSTS lifetime. This does not prove the site is absent from browser preload lists.",
+      "recommendation": "Serve a valid Strict-Transport-Security header with a positive max-age after verifying HTTPS coverage."
+    },
+    {
+      "id": "HDR-002:https://127.0.0.1:8443/:",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Framing protection needs review",
+      "ruleId": "HDR-002",
+      "evidence": {
+        "recognizedProtection": false
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "No recognized restrictive frame-ancestors or X-Frame-Options policy was observed. Whether framing is harmful depends on the page.",
+      "recommendation": "Set Content-Security-Policy: frame-ancestors 'none' or an explicit trusted allowlist; use SAMEORIGIN where appropriate."
+    },
+    {
+      "id": "HDR-003:https://127.0.0.1:8443/:",
+      "url": "https://127.0.0.1:8443/",
+      "title": "Script policy is missing or broad",
+      "ruleId": "HDR-003",
+      "evidence": {
+        "responsePolicyPresent": false
+      },
+      "severity": "medium",
+      "confidence": "medium",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "The response lacks a recognized restrictive script policy. This heuristic does not prove exploitable XSS and does not evaluate every CSP directive or meta policy.",
+      "recommendation": "Deploy a tested CSP using nonces or hashes and narrowly scoped script sources; review inline and eval requirements."
+    },
+    {
+      "id": "JS-002:http://127.0.0.1:1/legacy-widget.js:",
+      "url": "http://127.0.0.1:1/legacy-widget.js",
+      "title": "Third-party script has no integrity attribute",
+      "ruleId": "JS-002",
+      "evidence": {
+        "integrityAttributePresent": false
+      },
+      "severity": "info",
+      "confidence": "high",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "An external script has no SRI attribute. This is an inventory observation; other controls may be sufficient.",
+      "recommendation": "For static third-party scripts, consider a pinned version and Subresource Integrity. Review CSP and vendor trust."
+    },
+    {
+      "id": "JS-002:https://localhost:1/vendor-widget.js:",
+      "url": "https://localhost:1/vendor-widget.js",
+      "title": "Third-party script has no integrity attribute",
+      "ruleId": "JS-002",
+      "evidence": {
+        "integrityAttributePresent": false
+      },
+      "severity": "info",
+      "confidence": "high",
+      "detectedAt": "2026-12-27T15:12:28.530Z",
+      "description": "An external script has no SRI attribute. This is an inventory observation; other controls may be sufficient.",
+      "recommendation": "For static third-party scripts, consider a pinned version and Subresource Integrity. Review CSP and vendor trust."
+    }
+  ],
+  "observation": {
+    "url": "https://127.0.0.1:8443/",
+    "cookies": [
+      {
+        "name": "demo_session",
+        "secure": false,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "unspecified"
+      },
+      {
+        "name": "auth_demo",
+        "secure": true,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "no_restriction"
+      },
+      {
+        "name": "malformed_token",
+        "secure": false,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "unspecified"
+      },
+      {
+        "name": "user_role",
+        "secure": false,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "unspecified"
+      },
+      {
+        "name": "remember_admin",
+        "secure": false,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "unspecified"
+      },
+      {
+        "name": "bad_expiry",
+        "secure": false,
+        "session": true,
+        "httpOnly": false,
+        "sameSite": "unspecified"
+      }
+    ],
+    "headers": {},
+    "scripts": [
+      {
+        "url": "https://127.0.0.1:8443/app.js",
+        "async": false,
+        "defer": true,
+        "integrity": false,
+        "scriptType": "classic"
+      },
+      {
+        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "async": false,
+        "defer": true,
+        "integrity": false,
+        "scriptType": "classic"
+      },
+      {
+        "url": "https://localhost:1/vendor-widget.js",
+        "async": false,
+        "defer": true,
+        "integrity": false,
+        "scriptType": "classic"
+      }
+    ],
+    "resources": [
+      {
+        "url": "https://127.0.0.1:8443/styles.css",
+        "type": "stylesheet",
+        "outcome": "completed"
+      },
+      {
+        "url": "https://127.0.0.1:8443/app.js",
+        "type": "script",
+        "outcome": "completed"
+      },
+      {
+        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "type": "script",
+        "outcome": "failed"
+      },
+      {
+        "url": "https://localhost:1/vendor-widget.js",
+        "type": "script",
+        "outcome": "failed"
+      },
+      {
+        "url": "https://127.0.0.1:8443/styles.css",
+        "type": "link",
+        "outcome": "referenced"
+      },
+      {
+        "url": "https://127.0.0.1:8443/app.js",
+        "type": "script",
+        "outcome": "referenced"
+      },
+      {
+        "url": "http://127.0.0.1:1/legacy-widget.js",
+        "type": "script",
+        "outcome": "referenced"
+      },
+      {
+        "url": "https://localhost:1/vendor-widget.js",
+        "type": "script",
+        "outcome": "referenced"
+      }
+    ],
+    "scannedAt": "2026-12-27T15:12:28.530Z",
+    "domCollected": true,
+    "cspEvidenceComplete": false
+  },
+  "rulesetVersion": "0.2.0"
+}
