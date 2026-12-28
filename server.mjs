@@ -32,8 +32,8 @@ function page(path) {
   else content = `<header class="page-heading"><span class="eyebrow accent">YOUR WORKSPACE</span><h1>A little progress, every day.</h1><p class="lead">Keep a simple review checklist. Changes are saved to this demo’s local SQLite database.</p></header><div class="workspace"><section class="panel"><div class="section-heading"><h2>Review checklist</h2><span class="pill" id="progress">Loading…</span></div><form id="task-form"><label for="task-title">Add a review task</label><div class="input-row"><input id="task-title" name="title" maxlength="120" required placeholder="e.g. Review response headers" autocomplete="off"><button class="button primary" type="submit">Add task</button></div></form><p id="task-status" role="status" aria-live="polite"></p><ul id="tasks" class="tasks"></ul></section><aside class="panel aside"><span class="eyebrow">REVIEW PROMPT</span><h2>Start with evidence.</h2><p>What did the browser observe? What context is missing? What would a useful fix look like?</p><a class="text-link" href="/resources">Read the field guides →</a><hr><span class="eyebrow">LOCAL BY DESIGN</span><p>No accounts. No cloud database. Use fictional tasks only on this shared demo workspace.</p></aside></div>`;
   // Local, deliberately non-listening fixture origins: no third-party service or exploit code.
   const fixtures = insecure ? [
-    '<script src="http://127.0.0.1:1/legacy-widget.js" defer></script>',
-    '<script src="http://127.0.0.1:1/analytics-legacy.js" defer></script>',
+    '<script src="https://127.0.0.1:1/legacy-widget.js" defer></script>',
+    '<script src="https://127.0.0.1:1/analytics-legacy.js" defer></script>',
     '<script src="https://localhost:1/vendor-widget.js" defer></script>',
     '<script src="https://localhost:1/metrics-helper.js" defer></script>',
     '<script src="https://127.0.0.1:2/ui-polyfill.js" defer></script>',
@@ -65,9 +65,9 @@ const server = https.createServer({ key: readFileSync('.build/key.pem'), cert: r
     if (req.method === 'GET' && ['/', '/resources', '/workspace'].includes(path)) {
       // Synthetic constants, never real sessions; attribute changes are the scanning fixture.
       res.setHeader('Set-Cookie', insecure ? [
-        'demo_session=fictional; Path=/',
-        'malformed_token=fictional; Path=/',
-        'auth_session_id=fictional; Path=/',
+        'demo_session=fictional; Path=/; Secure',
+        'malformed_token=fictional; Path=/; Secure',
+        'auth_session_id=fictional; Path=/; Secure',
         'session_token=fictional; Path=/; Secure',
         'auth_demo=fictional; Path=/; Secure; SameSite=None',
         'sso_state=fictional; Path=/; Secure; SameSite=None',
